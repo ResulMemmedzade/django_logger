@@ -36,4 +36,5 @@ class Logs(models.Model):
         ordering = ['-timestamp'] 
         verbose_name = "Log"
         verbose_name_plural = "Logs"
+        #app_label = 'tətbiq adı'
         

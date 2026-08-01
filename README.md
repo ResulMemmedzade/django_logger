@@ -13,7 +13,12 @@ Bu modul Django layihələri üçün mərkəzləşdirilmiş, asinxron işləyən
 
 ## 🚀 Qovluğun Layihəyə Əlavə Edilməsi
 
+
+
 1. Bu modulun olduğu qovluğu layihənizdə hər hansı bir app-in daxilinə (məsələn, `core` və ya `properties`) əlavə edin.
+
+!!! Əgər qovluğu hər hansı bir app in daxilinə deyil birbaşa proyektinizin qovluğuna əlavə etsəniz,log_db.py faylında app_label yazısını comment-dən çıxarmağı unutmayın !!!
+
 2. tg_config.txt faylında öz ID-nizi qeyd edin.Həmçinin telegram hesabınza göndərilməsini istədiyiniz minimum levelli loq adını da daxil edin.(Bu faylı .gitignore-a əlavə etməyiniz təhlükəsizlik baxımından daha etibarlıdr).
 3. Modulun içindəki məlumat bazası cədvəlini yaratmaq üçün miqrasiyaları icra edin:
    
