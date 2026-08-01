@@ -16,7 +16,7 @@ Bu modul Django layihələri üçün mərkəzləşdirilmiş, asinxron işləyən
 1. Bu modulun olduğu qovluğu layihənizdə hər hansı bir app-in daxilinə (məsələn, `core` və ya `properties`) əlavə edin.
 2. tg_config.txt faylında öz ID-nizi qeyd edin.Həmçinin telegram hesabınza göndərilməsini istədiyiniz minimum levelli loq adını da daxil edin.(Bu faylı .gitignore-a əlavə etməyiniz təhlükəsizlik baxımından daha etibarlıdr).
 3. Modulun içindəki məlumat bazası cədvəlini yaratmaq üçün miqrasiyaları icra edin:
-   ```bash
+   
    python manage.py makemigrations
    python manage.py migrate
 
@@ -227,6 +227,3 @@ def custom_login_view(request):
 
 ```
 
-```
-
-```
