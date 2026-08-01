@@ -1,3 +1,5 @@
+
+```markdown
 # Django Advanced Custom Logging Module
 
 Bu modul Django layihələri üçün mərkəzləşdirilmiş, asinxron işləyən və genişləndirilə bilən (reusable) loqlama sistemidir. Standart loglama alətlərindən fərqli olaraq, həm terminala rəngli çıxış verir, həm fayla yazır, həm məlumat bazasına (DB) qeyd edir, həm də kritik xətaları anında Telegram vasitəsilə adminə bildirir.
@@ -12,8 +14,9 @@ Bu modul Django layihələri üçün mərkəzləşdirilmiş, asinxron işləyən
 ## 🚀 Qovluğun Layihəyə Əlavə Edilməsi
 
 1. Bu modulun olduğu qovluğu layihənizdə hər hansı bir app-in daxilinə (məsələn, `core` və ya `properties`) əlavə edin.
-2. `tg_config.txt` faylında öz  ID-nizi qeyd edin.Həmçinin telegram hesabınza göndərilməsini istədiyiniz minimum levelli loq adını da daxil edin.(Bu faylı `.gitignore`-a əlavə etməyiniz təhlükəsizlik baxımından daha etibarlıdr).
+2. tg_config.txt faylında öz ID-nizi qeyd edin.Həmçinin telegram hesabınza göndərilməsini istədiyiniz minimum levelli loq adını da daxil edin.(Bu faylı .gitignore-a əlavə etməyiniz təhlükəsizlik baxımından daha etibarlıdr).
 3. Modulun içindəki məlumat bazası cədvəlini yaratmaq üçün miqrasiyaları icra edin:
+   ```bash
    python manage.py makemigrations
    python manage.py migrate
 
@@ -40,6 +43,7 @@ Log moduluna göndərilən hər hansı bir `dict` daxilində konfidensial məlum
 
 *Nümunə:*
 
+```python
 logger = BaseLogger(name="auth")
 data = {"username": "admin", "password": "supersecretpassword"}
 logger.info("Giriş cəhdi", **data)
@@ -53,7 +57,7 @@ logger.info("Giriş cəhdi", **data)
 
 Sistem xətaları tam *Traceback* (xətanın baş verdiyi sətir və ardıcıllıq) ilə birlikdə bazaya və log faylına yazır.
 
-
+```python
 from custom_logger import BaseLogger
 
 logger = BaseLogger(name="payment_service")
@@ -73,6 +77,7 @@ except Exception as e:
 
 Ən sadə, ümumi məqsədli loqlama üçün.
 
+```python
 from custom_logger import BaseLogger
 
 logger = BaseLogger(name="general_ops", min_level="INFO")
@@ -84,7 +89,7 @@ logger.success("Sistem uğurla başladıldı", version="1.2.0")
 
 İstifadəçinin HTTP sorğularını izləmək üçün idealdir. Request ID, IP və User avtomatik çəkilir.
 
-
+```python
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from custom_logger import ViewLogger
@@ -107,7 +112,7 @@ def property_list(request):
 
 ### 3. ViewLogger - Class-Based View (CBV) Nümunəsi
 
-
+```python
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from custom_logger import ViewLogger
@@ -131,7 +136,7 @@ class CreatePropertyAPI(APIView):
 
 Verilənlər bazasındakı dəyişiklikləri Django Signals vasitəsilə izləmək üçün.
 
-
+```python
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
 from .models import Property
@@ -159,7 +164,7 @@ def log_property_update(sender, instance, **kwargs):
 
 Arxa plan proseslərinin (məs. toplu e-poçt göndərimi) addımlarını izləmək üçün.
 
-
+```python
 from celery import shared_task
 from custom_logger import TaskLogger
 import time
@@ -183,7 +188,7 @@ def process_images_task(self):
 
 Xarici saytlardan məlumat çəkərkən yaranan xətaları, bloklanmaları və parse xətalarını izləmək üçün.
 
-
+```python
 from custom_logger import ScraperLogger
 import requests
 
@@ -206,7 +211,7 @@ def scrape_bina_az():
 
 İcazəsiz girişləri və şübhəli IP hərəkətlərini qeydə almaq üçün.
 
-
+```python
 from custom_logger import SecurityLogger
 
 def custom_login_view(request):
@@ -220,3 +225,8 @@ def custom_login_view(request):
     else:
         logger.login_success(username=username)
 
+```
+
+```
+
+```
