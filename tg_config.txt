@@ -1,3 +1,0 @@
-LEVEL=INFO
-TG_TOKEN=8538378346:AAFvYeClD0X0EiugC2R_rvAUfsdLahyWS-o
-TG_ID='sizin telegram id-niz (dırnaq olmadan)'
